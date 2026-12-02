@@ -84,8 +84,8 @@ __attribute__((alloc_align(2)))
 t9p_aligned_zmalloc(size_t size, size_t align)
 {
   void* ptr = NULL;
-  posix_memalign(&ptr, align, size);
-  if (ptr)
+  int r = posix_memalign(&ptr, align, size);
+  if (ptr && r == 0)
     memset(ptr, 0, size);
 #ifndef NO_MEMTRACK
   atomic_add_u32(&g_t9p_memtrack_ctx.total_allocd_bytes, malloc_usable_size(ptr));
