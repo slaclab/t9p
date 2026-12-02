@@ -17,6 +17,10 @@
 
 #include "t9p.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define RTEMS_FILESYSTEM_TYPE_9P "9p"
 
 typedef enum t9p_rtems_trans
@@ -48,3 +52,7 @@ typedef struct t9p_rtems_mount_opts
  * \brief Registers the t9p file system
  */
 int t9p_rtems_register();
+
+#ifdef __cplusplus
+}
+#endif
