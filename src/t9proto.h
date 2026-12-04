@@ -18,6 +18,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if defined(__GNUC__) || defined(__clang__)
 # undef T9P_PACKED
 # define T9P_PACKED __attribute__((packed))
@@ -689,3 +693,8 @@ struct T9P_PACKED Rmknod
 };
 
 T9P_NODISCARD int decode_Rmknod(struct Rmknod* rm, const void* buf, size_t buflen);
+
+#ifdef __cplusplus
+}
+#endif
+
